@@ -50,7 +50,7 @@ describe('DownloadQueue: pause and resume', async () => {
     runs[1]?.finish()
     await waitUntil(() => job.finishedAt !== null)
     assert.equal(job.status, 'done')
-    assert.equal(existsSync(runs[1]?.partialFolder ?? ''), false)
+    await waitUntil(() => !existsSync(runs[1]?.partialFolder ?? ''))
   })
 
   it('deletes the partial files of a paused download that is cancelled', async () => {

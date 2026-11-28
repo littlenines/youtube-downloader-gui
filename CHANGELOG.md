@@ -2,6 +2,12 @@
 
 Everything that changed in YT Downloader, newest first. Download any version from the [releases page](https://github.com/littlenines/youtube-downloader-gui/releases).
 
+## Unreleased
+
+### Changed
+
+- **Running from source needs Node.js 26.** `start.cmd`, `start.sh` and `npm start` now need Node.js 26 or newer, instead of 20. The desktop app and the server builds bring their own and need nothing installed.
+
 ## 1.5.0
 
 ### Added

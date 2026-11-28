@@ -30,10 +30,12 @@ const nodeBundle: esbuild.BuildOptions = {
   ...sharedOptions,
   platform: 'node',
   format: 'cjs',
-  target: 'node20',
+  target: 'node26',
   external: ['electron'],
   define: { __APP_VERSION__: JSON.stringify(appVersion) },
 }
+
+const electronBundle: esbuild.BuildOptions = { ...nodeBundle, target: 'node24' }
 
 const withModuleUrl: esbuild.BuildOptions = {
   define: { ...nodeBundle.define, 'import.meta.url': '__bundle_url' },
@@ -48,13 +50,13 @@ const bundles: esbuild.BuildOptions[] = [
     outfile: join(DIST_DIRECTORY, 'app.cjs'),
   },
   {
-    ...nodeBundle,
+    ...electronBundle,
     ...withModuleUrl,
     entryPoints: [join(PROJECT_ROOT, 'src/desktop/main.ts')],
     outfile: join(DIST_DIRECTORY, 'desktop.cjs'),
   },
   {
-    ...nodeBundle,
+    ...electronBundle,
     entryPoints: [join(PROJECT_ROOT, 'src/desktop/preload.ts')],
     outfile: join(DIST_DIRECTORY, 'preload.cjs'),
   },

@@ -4,7 +4,7 @@ The details are split by topic; see the [documentation index](README.md).
 
 ## Requirements
 
-- Node.js 20 or newer (24 recommended)
+- Node.js 26 or newer. CI and the release builds use Node 26, and the server builds ship the Node they were built with.
 - Windows, Linux or macOS. Release packages for Windows and Linux are built on any of them.
 
 ```sh
@@ -66,3 +66,7 @@ If Electron starts and behaves like plain Node (for example `Cannot read propert
 - **Tool versions:**
   - yt-dlp always comes from its latest release and updates itself weekly.
   - ffmpeg is pinned by `FFMPEG_RELEASE_URL` and `FFMPEG_SHA256_BY_ASSET` in `src/server/services/tools/release-assets.ts`.
+- **Node and Electron versions:**
+  - Node is set by `node-version` in both workflows, `engines` in `package.json` and the `nodeBundle` target in `scripts/build.ts` (`app.cjs`).
+  - `desktop.cjs` and `preload.cjs` run in Electron's own Node (24 in Electron 45), so `electronBundle` targets that version instead. After an Electron update, check it with `ELECTRON_RUN_AS_NODE=1 npx electron -p process.versions.node` and update the target.
+  - The server code also runs inside Electron, so it may only use Node APIs that Electron's Node has.
