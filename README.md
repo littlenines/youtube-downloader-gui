@@ -67,7 +67,7 @@
 - **Download only part of a video or song.** Set a start and end time, or pause the preview and click **Use preview time**.
 - **Pick videos from a playlist.** Tick the ones you want, or use **Select all** / **Select none**.
 - **Every video of a playlist is listed** in the downloads, so you can pause, cancel or retry one without stopping the rest.
-- **Many links at once.** Paste a whole list, for example from a chat, choose the format once and click **Download all**.
+- **A list of links to download together.** Click **📋 List** and paste several links at once (for example from a chat), add them one by one, or click **Add to list** under a video you've just looked at. Choose the format once and click **Download all**. The list stays until you download it, even if you close the app.
 
 ### Downloading
 
