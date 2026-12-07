@@ -1,5 +1,6 @@
 import { isWebLink } from '@shared/links.js'
-import { initializeBatchPanel } from './components/batch.js'
+import { initializeBatchPanel } from './components/batch/batch-panel.js'
+import { initializeListButton } from './components/batch/list-button.js'
 import { initializeClosingPanels } from './components/close-panels.js'
 import { initializeDownloadsPanel } from './components/downloads/downloads-panel.js'
 import { initializeMediaPanel } from './components/media/media-panel.js'
@@ -34,6 +35,7 @@ initializeMiniModeButton()
 initializeMediaPanel()
 initializeSearchPanel()
 initializeBatchPanel()
+initializeListButton()
 initializeClosingPanels()
 initializeDownloadsPanel()
 initializeSubscriptions()

@@ -4,6 +4,10 @@ Everything that changed in YT Downloader, newest first. Download any version fro
 
 ## Unreleased
 
+### Added
+
+- **A list of links to download together.** The new **📋 List** button next to **Paste** collects links and downloads them all at once, with the same settings. Add links in the list's own field (one at a time, or paste several), paste or drop links anywhere while it is open, or press **Add to list** under a video after looking at it. The button shows how many links are waiting, and the list is kept when you close it or restart the app. The same YouTube video is only added once, even from different Share links. **Download all** removes the links that started; any that failed stay in the list to try again.
+
 ### Changed
 
 - **Running from source needs Node.js 26.** `start.cmd`, `start.sh` and `npm start` now need Node.js 26 or newer, instead of 20. The desktop app and the server builds bring their own and need nothing installed.

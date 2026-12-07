@@ -1,8 +1,10 @@
 import { suggestTags } from '@shared/tags.js'
 import type { AudioTags } from '@shared/types/downloads.js'
 import { api, ApiError, isAbortError, TOOLS_MISSING_STATUS } from '@client/api.js'
+import { clearLinkInput } from '@client/link-field.js'
 import { state } from '@client/state.js'
 import { errorMessage, findElement } from '@client/utils/dom.js'
+import { addLinksToBatch } from '@client/components/batch/batch-panel.js'
 import { applyChoiceButton, applyChoiceCheckbox, applySubtitleChoice } from '@client/components/choices/apply-choice.js'
 import { showPanel, whenPanelHidden } from '@client/components/panels.js'
 import { requestSetup } from '@client/components/setup/setup.js'
@@ -92,6 +94,18 @@ export const loadMediaInfo = async (url: string, playlist = false, { fromSearch 
   }
 }
 
+const addShownLinkToList = (): void => {
+  addLinksToBatch(
+    [state.url],
+    ' It downloads with the list’s settings when you press Download all, without a trim or edited tags.',
+  )
+
+  if (state.openedFromSearch) return showPanel('search')
+
+  clearLinkInput()
+  showPanel(null)
+}
+
 const handleMediaPanelClick = (event: Event): void => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button')
 
@@ -103,6 +117,7 @@ const handleMediaPanelClick = (event: Event): void => {
   if (action === 'load-playlist') void loadMediaInfo(state.url, true, { fromSearch: state.openedFromSearch })
   else if (action === 'download' && state.info) void startMediaDownload(state.info, button)
   else if (action === 'download-later' && state.info) void startMediaDownload(state.info, button, { later: true })
+  else if (action === 'add-to-list' && state.info?.kind === 'video') addShownLinkToList()
   else if (action === 'subscribe' && state.info?.kind === 'playlist') void subscribeToMedia(state.info, button)
   else if (action === 'preview' && state.info?.kind === 'video') startPreview(mediaPanel(), state.info)
   else if ((action === 'save-cover' || action === 'save-square-cover') && state.info?.kind === 'video') {

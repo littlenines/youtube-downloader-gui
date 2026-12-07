@@ -1,11 +1,12 @@
 import { extractLinks } from '@shared/links.js'
-import { showBatch } from './components/batch.js'
+import { addLinksToBatch, showBatch } from './components/batch/batch-panel.js'
 import { loadMediaInfo } from './components/media/media-panel.js'
+import { openPanel } from './components/panels.js'
 import { searchVideos } from './components/search.js'
 import { requestSetup, toolsAvailable } from './components/setup/setup.js'
-import { findElement, isTextEntryField } from './utils/dom.js'
+import { clearLinkInput, linkInput } from './link-field.js'
+import { findElement, isTextEntryField, pastedText } from './utils/dom.js'
 
-const linkInput = () => findElement<HTMLInputElement>('#linkInput')
 const linkError = () => findElement('#linkError')
 
 const openLink = (url: string): void => {
@@ -23,9 +24,10 @@ export const handleEnteredText = (text: string): void => {
 
   linkError().hidden = true
 
-  if (links.length > 1) {
-    linkInput().value = ''
-    showBatch(links)
+  if (links.length > 1 || (firstLink && openPanel() === 'batch')) {
+    clearLinkInput()
+    addLinksToBatch(links)
+    showBatch()
   } else if (firstLink) {
     linkInput().value = firstLink
     openLink(firstLink)
@@ -52,7 +54,7 @@ export const initializeLinkInput = (): void => {
   })
 
   linkInput().addEventListener('paste', (event) => {
-    const text = event.clipboardData?.getData('text') ?? ''
+    const text = pastedText(event)
 
     if (!containsLinks(text)) return
 
@@ -63,7 +65,7 @@ export const initializeLinkInput = (): void => {
   window.addEventListener('paste', (event) => {
     if (isTextEntryField(event.target)) return
 
-    const text = event.clipboardData?.getData('text') ?? ''
+    const text = pastedText(event)
 
     if (containsLinks(text)) handleEnteredText(text)
   })

@@ -29,7 +29,8 @@
   }
 
   .folder-label,
-  .subscriptions-label {
+  .subscriptions-label,
+  .list-label {
     display: none;
   }
 }

@@ -1,0 +1,38 @@
+name: Dependabot auto-merge
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    env:
+      PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v2
+
+      - id: decision
+        name: Decide whether the update merges itself
+        env:
+          MERGES_ITSELF: >-
+            ${{ contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
+            && !contains(steps.metadata.outputs.dependency-names, 'electron')
+            && !contains(steps.metadata.outputs.dependency-names, 'esbuild') }}
+        run: echo "merges-itself=$MERGES_ITSELF" >> "$GITHUB_OUTPUT"
+
+      - name: Merge minor and patch updates once the required checks pass
+        if: steps.decision.outputs.merges-itself == 'true'
+        run: gh pr merge --auto --squash "$PULL_REQUEST_URL"
+
+      - name: Leave major updates, Electron and esbuild for a manual merge
+        if: steps.decision.outputs.merges-itself != 'true' && github.event.pull_request.auto_merge != null
+        run: gh pr merge --disable-auto "$PULL_REQUEST_URL"

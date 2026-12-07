@@ -7,6 +7,7 @@ const PANEL_NAMES = Object.keys(PANEL_SELECTORS) as PanelName[]
 const hideHandlers: Partial<Record<PanelName, () => void>> = {}
 
 export const CLOSE_PANEL_ACTION = 'close-panel'
+export const ESCAPE_CLOSES_PANEL_ATTRIBUTE = 'data-escape-closes-panel'
 
 export const panelBarHtml = (contentHtml: string): string =>
   `<div class="panel-bar">${contentHtml}<button class="button ghost small close-panel-button" data-action="${CLOSE_PANEL_ACTION}" title="Close (Esc)" aria-label="Close">✕</button></div>`

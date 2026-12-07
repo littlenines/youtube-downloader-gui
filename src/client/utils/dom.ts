@@ -39,6 +39,8 @@ const TEXT_ENTRY_SELECTOR = [
 export const isTextEntryField = (target: EventTarget | null): boolean =>
   target instanceof Element && target.closest(TEXT_ENTRY_SELECTOR) !== null
 
+export const pastedText = (event: ClipboardEvent): string => event.clipboardData?.getData('text') ?? ''
+
 export const errorMessage = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 
 export const LONG_TOAST_MILLISECONDS = 6000

@@ -37,7 +37,9 @@ If Electron starts and behaves like plain Node (for example `Cannot read propert
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs `npm run typecheck`, `npm run lint`, `npm test` and `npm run format:check` on Windows and Linux for every push and pull request. It skips Electron's binary download, which the tests don't need.
+`.github/workflows/ci.yml` runs `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run format:check` on Windows and Linux for every push and pull request. It skips Electron's binary download, which neither the tests nor the build need (the build leaves `electron` out of the bundle). The build step is there so an update to esbuild can't break the build without CI noticing.
+
+Dependabot (`.github/dependabot.yml`) opens weekly updates for npm packages and GitHub Actions, with minor and patch updates grouped into one pull request each. Their minor and patch updates merge themselves (`.github/workflows/dependabot-auto-merge.yml`): the workflow turns on auto-merge with a squash, and GitHub merges once the checks that `master` requires pass. Major updates wait for a manual merge, and so do Electron (`electron`, `@electron/*`) and esbuild, which have their own group (`app-runtime-and-bundler`) so they never hold up the other updates: CI doesn't start the app, so a new Electron is only tried by running it, and esbuild is still 0.x, where a "minor" version may break things. If a pull request stops qualifying after auto-merge was turned on (a grouped update becomes major, for example), the workflow turns it off again. This needs **Allow auto-merge** in the repository's settings and a ruleset (or branch protection) on `master` that requires both CI checks, `Check (windows-latest)` and `Check (ubuntu-latest)`; without required checks, GitHub would merge right away, before CI finishes. A merge made with `GITHUB_TOKEN` doesn't start CI on `master`, so the ruleset should also require branches to be up to date before merging: every Dependabot pull request has then passed CI against the current `master` before it lands. Releases are untouched: they only start from a `v*` tag.
 
 ## Code conventions
 

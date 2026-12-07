@@ -19,7 +19,8 @@ Tests live in `test/` and cover:
 | `ytdlp-output.test.ts` | Readable error messages, the preview stream choice, and yt-dlp's progress and file lines. |
 | `search-results.test.ts` | Search results (videos, playlists, verified channels) and what is searched for each kind. |
 | `search-filters.test.ts` | Narrowing search results by length and to verified channels, the edges between lengths, results without a duration, playlists ignoring the video filters, reading the chips, and **Show all**. |
-| `tags-and-links.test.ts` | Tag suggestions from video titles and channels, and finding links in pasted or dropped text. |
+| `batch-links.test.ts` | The list of links: adding without repeating a link or another link to the same YouTube video (Share links, `&t=`, Shorts, YouTube Music), while different videos, playlists and other sites stay apart, keeping only the links that failed to start, and reading a saved list safely (only distinct web links, empty when damaged). |
+| `tags-and-links.test.ts` | Tag suggestions from video titles and channels, finding links in pasted or dropped text, telling a playlist link from a video in a playlist, and the YouTube thumbnail for watch, `youtu.be` and Shorts links, and none for other sites or a longer ID. |
 | `zip-archive.test.ts` | Reading and unpacking zip files, including file permissions, and refusing entries and symbolic links that escape the target folder. |
 | `tar-archive.test.ts` | Writing and reading tar.gz files, and unpacking them with their permissions, refusing entries that escape the target folder. |
 | `json-file.test.ts` | Validation on load, concurrent saves keeping the last value, and keeping a copy of a damaged file. |
@@ -71,7 +72,7 @@ Everything that needs yt-dlp, the network or a window is checked by running the 
 
 1. Start with an empty `tools/` folder and check that the setup dialog appears and installs the tools.
 2. Search for a song, preview it (play and seek), edit its tags and download it as MP3.
-3. Paste or drop several links and download them all.
+3. Paste or drop several links, add one more with **Add to list** under a video, restart the app, open **📋 List** and download them all.
 4. Download a 1080p MP4.
 5. Cancel a 4K download halfway and confirm no `.part` files or yt-dlp/ffmpeg processes are left.
 6. Close the window while downloading and confirm the quit question appears.

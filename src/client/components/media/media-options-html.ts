@@ -140,11 +140,16 @@ const summaryHtml = (info: MediaInfo): string => {
 
 const isNothingSelected = (info: MediaInfo): boolean => info.kind === 'playlist' && selectedVideoCount(info) === 0
 
+const addToListButtonHtml = (info: MediaInfo): string =>
+  info.kind === 'video'
+    ? '<button class="button large" data-action="add-to-list" title="Keep it in the 📋 List and download it later with other links">Add to list</button>'
+    : ''
+
 const footerHtml = (info: MediaInfo): string => {
   const disabled = isNothingSelected(info) ? 'disabled' : ''
 
   return `<div class="media-footer"><span class="download-summary">${summaryHtml(info)}</span>
-    <span class="footer-buttons">${laterButtonHtml(disabled)}
+    <span class="footer-buttons">${addToListButtonHtml(info)}${laterButtonHtml(disabled)}
       <button class="button primary large" data-action="download" ${disabled}>⬇ Download</button></span></div>`
 }
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { extractLinks, isWebLink } from '@shared/links.js'
+import { extractLinks, isPlaylistLink, isWebLink, youtubeThumbnailUrl } from '@shared/links.js'
 import { suggestTags, type TagSource } from '@shared/tags.js'
 
 const source = (fields: Partial<TagSource>): TagSource => ({
@@ -63,5 +63,24 @@ describe('extractLinks', () => {
     assert.deepEqual(extractLinks('the examples – summer song'), [])
     assert.equal(isWebLink('the examples'), false)
     assert.equal(isWebLink(' https://youtu.be/a '), true)
+  })
+})
+
+describe('playlist links and thumbnails', () => {
+  it('treats a link with a list but no video as a playlist', () => {
+    assert.equal(isPlaylistLink('https://www.youtube.com/playlist?list=PL123'), true)
+    assert.equal(isPlaylistLink('https://www.youtube.com/watch?v=aaaaaaaaaaa&list=PL123'), false)
+    assert.equal(isPlaylistLink('https://youtu.be/aaaaaaaaaaa'), false)
+  })
+
+  it('finds the YouTube thumbnail for watch, short and shorts links, and none for other sites', () => {
+    const thumbnail = 'https://i.ytimg.com/vi/aaaaaaaaaaa/mqdefault.jpg'
+
+    assert.equal(youtubeThumbnailUrl('https://www.youtube.com/watch?v=aaaaaaaaaaa&t=30'), thumbnail)
+    assert.equal(youtubeThumbnailUrl('https://youtu.be/aaaaaaaaaaa?si=xyz'), thumbnail)
+    assert.equal(youtubeThumbnailUrl('https://www.youtube.com/shorts/aaaaaaaaaaa'), thumbnail)
+    assert.equal(youtubeThumbnailUrl('https://soundcloud.com/artist/song'), null)
+    assert.equal(youtubeThumbnailUrl('https://example.com/watch?v=aaaaaaaaaaa'), null)
+    assert.equal(youtubeThumbnailUrl('https://www.youtube.com/watch?v=aaaaaaaaaaab'), null)
   })
 })

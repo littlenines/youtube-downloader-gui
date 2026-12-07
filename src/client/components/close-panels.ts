@@ -1,7 +1,6 @@
+import { linkInput } from '@client/link-field.js'
 import { findElement, isTextEntryField } from '@client/utils/dom.js'
-import { CLOSE_PANEL_ACTION, openPanel, showPanel } from './panels.js'
-
-const LINK_INPUT_ID = 'linkInput'
+import { CLOSE_PANEL_ACTION, ESCAPE_CLOSES_PANEL_ATTRIBUTE, openPanel, showPanel } from './panels.js'
 
 export const closePanels = (): void => {
   findElement('#linkError').hidden = true
@@ -9,7 +8,7 @@ export const closePanels = (): void => {
 }
 
 const isEditingAnotherField = (target: EventTarget | null): boolean =>
-  isTextEntryField(target) && (target as HTMLElement).id !== LINK_INPUT_ID
+  isTextEntryField(target) && !(target as HTMLElement).hasAttribute(ESCAPE_CLOSES_PANEL_ATTRIBUTE)
 
 const closePanelsOnEscape = (event: KeyboardEvent): void => {
   if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented || !openPanel()) return
@@ -29,5 +28,6 @@ export const initializeClosingPanels = (): void => {
     if ((event.target as HTMLElement).closest(`[data-action="${CLOSE_PANEL_ACTION}"]`)) closePanels()
   })
   document.addEventListener('keydown', closePanelsOnEscape)
-  findElement(`#${LINK_INPUT_ID}`).addEventListener('input', closePanelsWhenLinkCleared)
+  linkInput().setAttribute(ESCAPE_CLOSES_PANEL_ATTRIBUTE, '')
+  linkInput().addEventListener('input', closePanelsWhenLinkCleared)
 }
