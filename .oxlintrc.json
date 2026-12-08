@@ -107,5 +107,15 @@
         ]
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.d.ts"
+      ],
+      "rules": {
+        "@stylistic/padding-line-between-statements": "off"
+      }
+    }
+  ]
 }
