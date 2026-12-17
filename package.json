@@ -34,7 +34,7 @@
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "^26.6.12",
     "concurrently": "^10.1.0",
-    "electron": "^45.6.1",
+    "electron": "^45.7.0",
     "esbuild": "^0.28.2",
     "oxlint": "^1.97.0",
     "postject": "^1.0.0-alpha.6",
